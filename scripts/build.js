@@ -14,7 +14,7 @@ const SUBMODULE_DIR = path.join(ROOT_DIR, 'test-result');
 const STATISTIC_TSV_PATH = path.join(SUBMODULE_DIR, 'statistic.tsv');
 const OVERALL_RESULT_TSV_PATH = path.join(SUBMODULE_DIR, 'overall-result.tsv');
 const SUBMODULE_IMG_DIR = path.join(SUBMODULE_DIR, 'img');
-const OUTPUT_DIR = path.join(ROOT_DIR, 'web');
+const OUTPUT_DIR = path.resolve(process.env.PROFILE_OUTPUT_DIR || path.join(ROOT_DIR, 'web'));
 const TEMPLATE_FILE = path.join(ROOT_DIR, 'index.html');
 const BROWSER_INSTANCES = 8; // parallel browser instances
 const SERVER_PORT = 3000;
@@ -200,7 +200,11 @@ function copyDirRecursive(src, dest) {
 function getStatisticArtifact() {
   const statisticContent = fs.readFileSync(STATISTIC_TSV_PATH, 'utf-8');
   const statisticVersion = crypto.createHash('sha1').update(statisticContent).digest('hex');
-  return { statisticFileName: `statistic.${statisticVersion}.tsv` };
+  const resultsRevision = execFileSync('git', ['rev-parse', 'HEAD'], {
+    cwd: SUBMODULE_DIR, encoding: 'utf8',
+  }).trim();
+  if (!/^[a-f0-9]{40}$/.test(resultsRevision)) throw new Error('Invalid result submodule revision');
+  return { statisticFileName: `statistic.${statisticVersion}.tsv`, resultsRevision };
 }
 
 function statisticPublicUrl(statisticFileName) {
@@ -210,13 +214,15 @@ function statisticPublicUrl(statisticFileName) {
 /**
  * Replace the template meta with the versioned URL; optionally append preload and static marker before </head>.
  */
-function injectHeadExtras(html, { statisticFileName, statisticPreload = false, staticPageMarker = false }) {
+function injectHeadExtras(html, { statisticFileName, resultsRevision, statisticPreload = false, staticPageMarker = false }) {
   const url = statisticPublicUrl(statisticFileName);
   let out = html.replace(
     /<meta name="web-resilience-statistic-url" content="[^"]*">/,
     `<meta name="web-resilience-statistic-url" content="${url}">`
   );
+  out = out.replace(/<meta name="web-resilience-results-(?:base|revision)"[^>]*>/g, '');
   const extra = [];
+  extra.push(`    <meta name="web-resilience-results-revision" content="${resultsRevision}">`);
   if (statisticPreload) {
     extra.push(`    <link rel="preload" href="${url}" as="fetch">`);
   }
@@ -310,21 +316,14 @@ function loadStatisticData() {
 }
 
 // Minimal static HTTP server for local rendering
-function startServer() {
+function startServer({ resultsRevision }) {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const url = new URL(req.url, `http://localhost:${SERVER_PORT}`);
       let filePath;
 
       if (url.pathname === '/' || url.pathname === '/index.html') {
-        const hasUrlQuery = url.searchParams.has('url');
-        const langParam = url.searchParams.get('lang');
-        if (hasUrlQuery || langParam === 'en') {
-          filePath = TEMPLATE_FILE;
-        } else {
-          const builtIndex = path.join(OUTPUT_DIR, 'index.html');
-          filePath = fs.existsSync(builtIndex) ? builtIndex : TEMPLATE_FILE;
-        }
+        filePath = TEMPLATE_FILE;
       } else if (url.pathname.endsWith('.json')) {
         const filename = path.basename(url.pathname);
         filePath = path.join(SUBMODULE_DIR, filename);
@@ -347,14 +346,17 @@ function startServer() {
         }[ext] || 'text/plain';
 
         res.writeHead(200, { 'Content-Type': contentType });
-        res.end(fs.readFileSync(filePath));
+        const content = fs.readFileSync(filePath);
+        res.end(filePath === TEMPLATE_FILE
+          ? content.toString('utf8').replace('</head>', `<meta name="web-resilience-results-base" content="/test-result/"><meta name="web-resilience-results-revision" content="${resultsRevision}"></head>`)
+          : content);
       } else {
         res.writeHead(404);
         res.end('Not Found');
       }
     });
 
-    server.listen(SERVER_PORT, () => {
+    server.listen(SERVER_PORT, '127.0.0.1', () => {
       console.log(`✓ HTTP server listening on http://localhost:${SERVER_PORT}\n`);
       resolve(server);
     });
@@ -368,7 +370,6 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
   });
 
   try {
-
     const cleanUrl = url.replace(/\/+$/, '');
     const previewParams = new URLSearchParams({
       url: cleanUrl,
@@ -379,7 +380,7 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
     console.log(`  [browser ${index}] [${locale}] [${total}] loading: ${cleanUrl}`);
 
     await page.goto(fileUrl, {
-      waitUntil: 'networkidle0',
+      waitUntil: 'domcontentloaded',
       timeout: 30000
     });
 
@@ -394,6 +395,7 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
         const hasNoResultMessage = !!(noResultEl && noResultEl.textContent && noResultEl.textContent.trim().length > 0);
         return hasResult || hasNoResultMessage;
       },
+      undefined,
       { timeout: 10000 }
     ).catch(() => {
       console.log(`  [browser ${index}] warning: timed out waiting for render state: ${cleanUrl}`);
@@ -409,6 +411,9 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
     const testResult = await page.evaluate(() => {
       return window.__vueState__ && window.__vueState__.vueResult ? window.__vueState__.vueResult.value : null;
     });
+    if (!testResult) {
+      throw new Error(`Missing result for ${cleanUrl} in the checked-out dataset`);
+    }
 
     const title = await page.title();
     console.log(`  [browser ${index}] document title: ${title}`);
@@ -458,7 +463,7 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
       }
 
       html = injectHeadExtras(html, {
-        statisticFileName: artifact.statisticFileName,
+        ...artifact,
         staticPageMarker: true
       });
       console.log(`  [browser ${index}] ✅ injected static page markers`);
@@ -495,7 +500,7 @@ async function prerenderHomepageOverviewAndMeta(browser, artifact, locale) {
   try {
     console.log(`  [homepage] [${locale}] loading / (overview + meta)...`);
     await page.goto(`http://localhost:${SERVER_PORT}/?lang=${locale}`, {
-      waitUntil: 'networkidle0',
+      waitUntil: 'domcontentloaded',
       timeout: 45000
     });
 
@@ -504,13 +509,11 @@ async function prerenderHomepageOverviewAndMeta(browser, artifact, locale) {
         () => {
           const root = document.getElementById('overview-dynamic');
           if (!root) return false;
-          return !root.textContent.includes('{{');
+          return Boolean(root.querySelector('[itemprop="acceptedAnswer"] [itemprop="text"]')?.textContent.trim()) && !root.textContent.includes('{{');
         },
+        undefined,
         { timeout: 25000 }
-      )
-      .catch(() => {
-        console.log('  [homepage] ⚠️  timeout waiting for #overview-dynamic; continuing');
-      });
+      );
 
     await page.evaluate(() => new Promise((resolve) => {
       requestAnimationFrame(() => requestAnimationFrame(resolve));
@@ -552,7 +555,7 @@ async function prerenderHomepageOverviewAndMeta(browser, artifact, locale) {
     }
 
     html = injectHeadExtras(html, {
-      statisticFileName: artifact.statisticFileName,
+      ...artifact,
       statisticPreload: false,
       staticPageMarker: false
     });
@@ -622,6 +625,9 @@ async function processUrlWorker(browser, urlQueue, workerId, totalUrls, artifact
 }
 
 async function build() {
+  if (process.env.PROFILE_OUTPUT_DIR && fs.existsSync(OUTPUT_DIR) && fs.readdirSync(OUTPUT_DIR).length) {
+    throw new Error('Choose an empty PROFILE_OUTPUT_DIR');
+  }
   console.log('Building static pages...');
   if (BUILD_SITE) {
     console.log(`🎯 Single-site mode: ${BUILD_SITE}\n`);
@@ -639,7 +645,7 @@ async function build() {
   }
 
   const homepageHtml = injectHeadExtras(templateHtml, {
-    statisticFileName: artifact.statisticFileName,
+    ...artifact,
     statisticPreload: true
   });
   fs.writeFileSync(
@@ -697,7 +703,7 @@ async function build() {
     }
   }
 
-  const server = await startServer();
+  const server = await startServer(artifact);
 
   try {
     const urls = loadStatisticData();
@@ -799,17 +805,14 @@ async function build() {
     console.log('\nBuild finished.');
     console.log(`Generated: ${totalSuccess} page(s) across ${BUILD_LOCALES.length} locale(s)`);
     console.log(`Failed / skipped: ${totalFail} URL(s)`);
+    if (totalFail) throw new Error('Build has missing profile pages');
     console.log(`Output: ${OUTPUT_DIR}`);
 
     if (TEST_MODE) {
       console.log('ℹ️  Test mode: leaving sitemap.xml unchanged');
     } else {
-      try {
-        const sitemapScript = path.join(__dirname, 'generate-sitemap.js');
-        execFileSync(process.execPath, [sitemapScript, '--base', SITEMAP_BASE_URL, '--out', OUTPUT_DIR], { stdio: 'inherit' });
-      } catch (e) {
-        console.log(`⚠️  sitemap generation failed: ${e.message}`);
-      }
+      const sitemapScript = path.join(__dirname, 'generate-sitemap.js');
+      execFileSync(process.execPath, [sitemapScript, '--base', SITEMAP_BASE_URL, '--out', OUTPUT_DIR], { stdio: 'inherit' });
     }
 
     if (TEST_MODE && totalSuccess > 0) {

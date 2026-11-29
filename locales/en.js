@@ -89,6 +89,7 @@
                 g0vTitle: 'g0v Digital Resilience Hackathon',
                 ocfTitle: 'Open Culture Foundation',
                 report: 'Research report',
+                paper: 'Paper',
                 reportUrl: 'https://resilience.ocf.tw/web/report/en.html',
                 source: 'Source code',
                 apnicTitle: 'APNIC Foundation ISIF Asia',

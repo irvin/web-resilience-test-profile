@@ -89,6 +89,7 @@
                 g0vTitle: 'g0v 數位韌性松',
                 ocfTitle: '開放文化基金會',
                 report: '研究報告',
+                paper: '論文',
                 reportUrl: 'https://resilience.ocf.tw/web/report/',
                 source: '原始碼',
                 apnicTitle: 'APNIC Foundation ISIF Asia',
