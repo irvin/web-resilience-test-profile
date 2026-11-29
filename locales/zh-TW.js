@@ -79,8 +79,8 @@
                     country: '國家：{value}',
                     org: '組織：{value}',
                     dnsServer: 'DNS 伺服器：{value}',
-                    rawDataToggle: '分析資料',
-                    viewOnGithub: '在 GitHub 上查看原始量測資料',
+                    rawDataToggle: '原始資料',
+                    viewOnGithub: '在 GitHub 上查看',
                     lastTested: '最後測試時間：{time}'
                 }
             },

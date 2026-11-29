@@ -79,8 +79,8 @@
                     country: 'Country: {value}',
                     org: 'Organization: {value}',
                     dnsServer: 'DNS server: {value}',
-                    rawDataToggle: 'Analysis data',
-                    viewOnGithub: 'View original measurement data on GitHub',
+                    rawDataToggle: 'Raw data',
+                    viewOnGithub: 'View on GitHub',
                     lastTested: 'Last tested: {time}'
                 }
             },
