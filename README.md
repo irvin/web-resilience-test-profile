@@ -116,27 +116,23 @@ Note: the default `npm run build` test mode does not update `web/sitemap.xml`, s
 
 ### Build the corrected July 21, 2026 snapshot without publishing
 
-The pinned `test-result` submodule contains the published statistics and
-unchanged raw measurements. Export corrected site records first so the
-individual pages use the same classification as the homepage totals. Use a local
-[research checkout at `1f9e198`](https://github.com/irvin/web-resilience-test/tree/1f9e1980640ab497c493a8b0bbe53969ea522a41)
-for the shared correction code. From the Profile repository root, with
-dependencies and Playwright Chromium installed:
+The pinned [`test-result` submodule at `2f70e51`](https://github.com/irvin/web-resilience-test-result/tree/2f70e51adfe81de6a1adb9847e9236dd5d893740)
+contains both the corrected site JSON and the matching published statistics.
+The builder reads them directly; no separate exporter or research checkout is
+required. From the Profile repository root, with dependencies and Playwright
+Chromium installed:
 
 ```sh
 git submodule update --init test-result
 snapshot_build="$(mktemp -d)"
-node scripts/prepare-analysis-snapshot.js /absolute/path/to/research-checkout "$snapshot_build/input"
-PROFILE_SNAPSHOT_DIR="$snapshot_build/input" \
 PROFILE_OUTPUT_DIR="$snapshot_build/web" \
 node scripts/build.js --all
 ```
 
-The exporter verifies the pinned revisions and checks each corrected record
-against the published TSV without changing the source JSON. A fresh output
-directory keeps excluded websites from surviving as stale pages. This builds
-both languages, the search index, sitemap and derived JSON. Do not use the
-default `npm run build:all` for this snapshot: it reads the uncorrected JSON.
+The fresh output directory keeps excluded websites from surviving as stale
+pages. Generated pages use the same data revision for runtime lookups, without
+bundling another copy of the JSON. The build produces both languages, the search
+index and sitemap without publishing.
 In a release checkout, set the `report` submodule to the matching
 [`report` revision `85a64e5`](https://github.com/irvin/web-resilience-test/tree/85a64e59aedf232a1b98add611abf51cc5717208)
 for the bilingual reports and paper PDF. The commands above do not publish.

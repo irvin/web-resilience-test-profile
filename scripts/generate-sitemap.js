@@ -14,7 +14,7 @@ const path = require('path');
 
 const ROOT_DIR = path.join(__dirname, '..');
 const DEFAULT_OUTPUT_DIR = path.join(ROOT_DIR, 'web');
-const STATISTIC_TSV_PATH = path.join(process.env.PROFILE_SNAPSHOT_DIR || path.join(ROOT_DIR, 'test-result'), 'statistic.tsv');
+const STATISTIC_TSV_PATH = path.join(ROOT_DIR, 'test-result', 'statistic.tsv');
 
 function getArgValue(args, name) {
   const idx = args.indexOf(name);
