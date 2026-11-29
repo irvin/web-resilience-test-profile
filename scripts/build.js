@@ -17,9 +17,8 @@ const SUBMODULE_IMG_DIR = path.join(SUBMODULE_DIR, 'img');
 const OUTPUT_DIR = path.resolve(process.env.PROFILE_OUTPUT_DIR || path.join(ROOT_DIR, 'web'));
 const TEMPLATE_FILE = path.join(ROOT_DIR, 'index.html');
 const BROWSER_INSTANCES = 8; // parallel browser instances
-const SERVER_PORT = Number(process.env.PROFILE_PORT || 3000);
+const SERVER_PORT = 3000;
 const BUILD_LOCALES = ['zh-TW', 'en'];
-const VUE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/vue/3.5.22/vue.global.prod.min.js';
 const PUBLIC_BASE = 'https://resilience.ocf.tw/web';
 const SITEMAP_BASE_URL = `${PUBLIC_BASE}/`; // sitemap base URL (/web)
 
@@ -371,10 +370,6 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
   });
 
   try {
-    if (process.env.PROFILE_LOCAL_VUE) {
-      await page.route(VUE_URL, route => route.fulfill({ path: process.env.PROFILE_LOCAL_VUE, contentType: 'application/javascript' }));
-    }
-
     const cleanUrl = url.replace(/\/+$/, '');
     const previewParams = new URLSearchParams({
       url: cleanUrl,
@@ -503,9 +498,6 @@ async function prerenderHomepageOverviewAndMeta(browser, artifact, locale) {
   });
 
   try {
-    if (process.env.PROFILE_LOCAL_VUE) {
-      await page.route(VUE_URL, route => route.fulfill({ path: process.env.PROFILE_LOCAL_VUE, contentType: 'application/javascript' }));
-    }
     console.log(`  [homepage] [${locale}] loading / (overview + meta)...`);
     await page.goto(`http://localhost:${SERVER_PORT}/?lang=${locale}`, {
       waitUntil: 'domcontentloaded',
