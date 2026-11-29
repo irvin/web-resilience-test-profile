@@ -114,29 +114,6 @@ This mode:
 
 Note: the default `npm run build` test mode does not update `web/sitemap.xml`, so the sitemap will not accidentally shrink to a single test page.
 
-### Build the corrected July 21, 2026 snapshot without publishing
-
-The pinned [`test-result` submodule at `2f70e51`](https://github.com/irvin/web-resilience-test-result/tree/2f70e51adfe81de6a1adb9847e9236dd5d893740)
-contains both the corrected site JSON and the matching published statistics.
-The builder reads them directly; no separate exporter or research checkout is
-required. From the Profile repository root, with dependencies and Playwright
-Chromium installed:
-
-```sh
-git submodule update --init test-result
-snapshot_build="$(mktemp -d)"
-PROFILE_OUTPUT_DIR="$snapshot_build/web" \
-node scripts/build.js --all
-```
-
-The fresh output directory keeps excluded websites from surviving as stale
-pages. Generated pages use the same data revision for runtime lookups, without
-bundling another copy of the JSON. The build produces both languages, the search
-index and sitemap without publishing.
-In a release checkout, set the `report` submodule to the matching
-[`report` revision `85a64e5`](https://github.com/irvin/web-resilience-test/tree/85a64e59aedf232a1b98add611abf51cc5717208)
-for the bilingual reports and paper PDF. The commands above do not publish.
-
 ### Rebuild only the sitemap
 
 ```bash
