@@ -204,8 +204,13 @@ async function loadOverallResult() {
 
 async function fetchTestResult(filename) {
     try {
-        const response = await fetch(GITHUB_RAW_URL + filename);
-        return await response.json();
+        const base = document.querySelector('meta[name="web-resilience-results-base"]')?.content
+            || GITHUB_RAW_URL;
+        const response = await fetch(base + encodeURIComponent(filename));
+        if (!response.ok) return null;
+        const result = await response.json();
+        const status = Number(result?.httpStatus);
+        return Number.isInteger(status) && status >= 400 && status < 600 ? null : result;
     } catch (error) {
         console.error('Error fetching result:', error);
         return null;
@@ -854,7 +859,7 @@ const vueRootApp = createApp({
 
         const rawDataUrl = computed(() => {
             if (!vueResult.value) return '#';
-            return GITHUB_WEB_URL + urlToFilename(vueResult.value.url);
+            return GITHUB_WEB_URL + encodeURIComponent(urlToFilename(vueResult.value.url));
         });
 
         const detailsJson = computed(() => {

@@ -1,204 +1,420 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>海纜斷掉時網站會動嗎？</title>
-    <meta name="description" content="輸入網址查看測試結果">
+    <title>When submarine cables fail, will jcic.org.tw still work?</title>
+    <meta name="description" content="Based on the latest test, under a submarine-cable outage scenario the availability of jcic.org.tw is “uncertain.” If international connectivity is cut or blocked, we cannot confirm whether the site would remain available.">
     <link rel="icon" href="/favicon.ico">
-    <link id="canonical" rel="canonical" href="https://resilience.ocf.tw/web/">
+    <link id="canonical" rel="canonical" href="https://resilience.ocf.tw/web/jcic.org.tw/en/">
 
     <!-- Open Graph 標籤 -->
-    <meta property="og:title" content="海纜斷掉時網站會動嗎？">
-    <meta property="og:description" content="輸入網址查看測試結果">
+    <meta property="og:title" content="When submarine cables fail, will jcic.org.tw still work?">
+    <meta property="og:description" content="Based on the latest test, under a submarine-cable outage scenario the availability of jcic.org.tw is “uncertain.” If international connectivity is cut or blocked, we cannot confirm whether the site would remain available.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://resilience.ocf.tw/web/">
-    <meta name="web-resilience-statistic-url" content="/test-result/statistic.tsv">
+    <meta property="og:url" content="https://resilience.ocf.tw/web/jcic.org.tw/en/">
+    <meta name="web-resilience-statistic-url" content="/web/statistic.a04276692886ec8986520212d29bab87eb757762.tsv">
 
     <link rel="stylesheet" href="../../styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.5.22/vue.global.prod.min.js"></script>
     <script src="../../locales/zh-TW.js"></script>
     <script src="../../locales/en.js"></script>
     <script src="../../i18n.js"></script>
+
+    <script>window.__IS_STATIC_PAGE__ = true;</script>
+    <link rel="alternate" hreflang="zh-TW" href="https://resilience.ocf.tw/web/jcic.org.tw/">
+    <link rel="alternate" hreflang="en" href="https://resilience.ocf.tw/web/jcic.org.tw/en/">
 </head>
 <body>
     <div id="app">
 
-    <nav class="lang-switcher" :aria-label="t('lang.switcherLabel')">
-        <a class="lang-switcher-btn" :href="zhLocaleHref" hreflang="zh-TW" :aria-current="locale === 'zh-TW' ? 'page' : undefined">{{ t('lang.zh') }}</a>
-        <a class="lang-switcher-btn" :href="enLocaleHref" hreflang="en" :aria-current="locale === 'en' ? 'page' : undefined">{{ t('lang.en') }}</a>
+    <nav class="lang-switcher" aria-label="Language">
+        <a class="lang-switcher-btn" href="/web/jcic.org.tw/" hreflang="zh-TW">中文</a>
+        <a class="lang-switcher-btn" href="/web/jcic.org.tw/en/" hreflang="en" aria-current="page">English</a>
     </nav>
 
     <div class="static-wrapper" data-static="begin"></div>
+        <h1>When submarine cables fail, will <a href="https://jcic.org.tw" target="_blank" rel="noopener noreferrer nofollow">jcic.org.tw</a> still work?</h1><div id="results" style="display: block;"><div class="result-card"><div class="summary might-work"><h2>Uncertain</h2></div><div class="score-container"><div class="score-stats"><p class="score score-O">Domestic direct connections (O)<br><strong style="font-size: 1.3em;">12</strong></p><p class="score score-Q">Domestic cloud services (?)<br><strong style="font-size: 1.3em;">5</strong></p><p class="score score-X score-zero">Foreign connections (X)<br><strong style="font-size: 1.3em;">0</strong></p></div><div class="test-env-section" itemscope="" itemtype="https://schema.org/FAQPage"><div itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question"><p itemprop="name"><strong>When submarine cables fail, can jcic.org.tw still load normally?</strong></p><div itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><p itemprop="text">Based on the latest test, under a submarine-cable outage scenario the availability of jcic.org.tw is “uncertain.” If international connectivity is cut or blocked, we cannot confirm whether the site would remain available.</p></div></div><div itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question"><p itemprop="name"><strong>Why is it “uncertain” whether jcic.org.tw would work when submarine cables fail?</strong></p><div itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><p itemprop="text">We did not see direct requests to foreign resources, but we did find reliance on in-country nodes of multinational cloud services. Whether those services keep running when outbound connectivity is impaired depends on platform architecture, cache design, origin routing, and more—so for now we can only label the outcome “uncertain.”</p></div></div><div itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question"><p itemprop="name"><strong>Does this mean jcic.org.tw might be unavailable during severe cable congestion?</strong></p><div itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><p itemprop="text">“Uncertain” means we currently cannot conclude it will definitely work or definitely fail. Availability of the multinational cloud in-country nodes that jcic.org.tw depends on, when cables are cut or congestion is extreme, needs to be clarified and explained further by providers.</p></div></div><div itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question"><p itemprop="name"><strong>How is resilience for jcic.org.tw under cable outages assessed?</strong></p><div itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer"><p itemprop="text">When opening the homepage of jcic.org.tw, we observed 229 requests across 17 domains.<br>If any involve connections abroad, the outcome is classified as “Will not work.” If there are no foreign connections but there is reliance on in-country nodes of multinational cloud services, the outcome is “Uncertain.” If connections are only domestic aside from that international-cloud pattern, the outcome is “May work.”<br>For detailed rules and the full workflow, see the <a href="https://resilience.ocf.tw/web/report/" target="_blank">research methodology and overall report</a>.</p></div></div></div></div><div class="details-container"><div class="test-env-toggle collapsed" onclick="toggleTestEnv(this)"><span>Connection information</span></div><div class="test-env-content"><div class="test-env-section"><h4>Site location</h4><ul class="connection-list"><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS9924 Taiwan Fixed Network, Telco and Network Service Provider.</span><span class="connection-domain">219.87.44.170</span></li></ul></div><div class="test-env-section"><h4>Connection information</h4><ul class="connection-list"><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS3462 Data Communication Business Group</span><span class="connection-domain">scontent.ftpe7-1.fna.fbcdn.net</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS3462 Data Communication Business Group</span><span class="connection-domain">video.ftpe7-2.fna.fbcdn.net</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS3462 Data Communication Business Group</span><span class="connection-domain">video.ftpe7-1.fna.fbcdn.net</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS3462 Data Communication Business Group</span><span class="connection-domain">video.ftpe7-4.fna.fbcdn.net</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS3462 Data Communication Business Group</span><span class="connection-domain">scontent.ftpe7-3.fna.fbcdn.net</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS3462 Data Communication Business Group</span><span class="connection-domain">scontent.ftpe7-2.fna.fbcdn.net</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS3462 Data Communication Business Group</span><span class="connection-domain">scontent.ftpe7-4.fna.fbcdn.net</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS32934 Facebook, Inc.</span><span class="connection-domain">connect.facebook.net</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS32934 Facebook, Inc.</span><span class="connection-domain">www.facebook.com</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS32934 Facebook, Inc.</span><span class="connection-domain">static.xx.fbcdn.net</span></li><li class="connection-item"><span class="category-badge category-domestic-cloud">Domestic / Cloud</span><span class="connection-org">AS15169 Google LLC</span><span class="connection-domain">fonts.googleapis.com</span></li><li class="connection-item"><span class="category-badge category-domestic-cloud">Domestic / Cloud</span><span class="connection-org">AS15169 Google LLC</span><span class="connection-domain">www.youtube.com</span></li><li class="connection-item"><span class="category-badge category-domestic-cloud">Domestic / Cloud</span><span class="connection-org">AS15169 Google LLC</span><span class="connection-domain">i.ytimg.com</span></li><li class="connection-item"><span class="category-badge category-domestic-cloud">Domestic / Cloud</span><span class="connection-org">AS15169 Google LLC</span><span class="connection-domain">www.google.com</span></li><li class="connection-item"><span class="category-badge category-domestic-cloud">Domestic / Cloud</span><span class="connection-org">AS15169 Google LLC</span><span class="connection-domain">jnn-pa.googleapis.com</span></li><li class="connection-item"><span class="category-badge category-domestic-direct">Domestic / Other</span><span class="connection-org">AS9924 Taiwan Fixed Network, Telco and Network Service Provider.</span><span class="connection-domain">www.jcic.org.tw</span></li></ul></div></div></div><div class="details-container"><div class="test-env-toggle collapsed" onclick="toggleTestEnv(this)"><span>Test environment</span></div><div class="test-env-content"><div class="test-env-section"><h4>Test parameters</h4><ul><li>Specified DNS server: 168.95.1.1</li><li>Adblock lists used: <ul><li><a href="https://filter.futa.gg/hosts_abp.txt" target="_blank">https://filter.futa.gg/hosts_abp.txt</a></li><li><a href="https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_15_DnsFilter/filter.txt" target="_blank">https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_15_DnsFilter/filter.txt</a></li></ul></li></ul></div><div class="test-env-section"><h4>Test environment</h4><ul><li>IP: 220.132.212.194</li><li>City: Banqiao</li><li>Region: Taipei</li><li>Country: TW</li><li>Organization: AS3462 Data Communication Business Group</li><li>DNS server: 168.95.1.1</li></ul></div></div></div><div class="details-container"><div class="test-env-toggle collapsed" onclick="toggleTestEnv(this)"><span>Raw data</span></div><div class="test-env-content"><p style="margin-top: 0px;"><a href="https://github.com/irvin/web-resilience-test-result/blob/main/jcic.org.tw.json" target="_blank">View on GitHub</a></p><pre><code>{
+  "url": "https://jcic.org.tw",
+  "canonicalURL": "https://jcic.org.tw",
+  "httpStatus": 200,
+  "timestamp": "2026-07-20T20:52:45.283Z",
+  "testParameters": {
+    "customDNS": "168.95.1.1",
+    "useAdblock": true,
+    "adblockUrls": [
+      "https://filter.futa.gg/hosts_abp.txt",
+      "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_15_DnsFilter/filter.txt"
+    ],
+    "useCache": true,
+    "hasIPinfoToken": true
+  },
+  "testingEnvironment": {
+    "ip": "220.132.212.194",
+    "hostname": "220-132-212-194.hinet-ip.hinet.net",
+    "city": "Banqiao",
+    "region": "Taipei",
+    "country": "TW",
+    "loc": "25.0143,121.4672",
+    "org": "AS3462 Data Communication Business Group",
+    "timezone": "Asia/Taipei",
+    "source": "ipinfo json api (direct)",
+    "dnsServer": "168.95.1.1"
+  },
+  "requestCount": 229,
+  "uniqueDomains": 17,
+  "test_results": {
+    "domestic": {
+      "cloud": 5,
+      "direct": 12
+    },
+    "foreign": {
+      "cloud": 0,
+      "direct": 0
+    }
+  },
+  "domainDetails": [
+    {
+      "originalUrl": "https://jcic.org.tw/",
+      "type": "document",
+      "ipinfo": {
+        "domain": "jcic.org.tw",
+        "ip": "219.87.44.170",
+        "hostname": "219-87-44-170.static.tfn.net.tw",
+        "city": "Taipei",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "25.0531,121.5264",
+        "org": "AS9924 Taiwan Fixed Network, Telco and Network Service Provider.",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://www.jcic.org.tw/",
+      "type": "document",
+      "ipinfo": {
+        "domain": "www.jcic.org.tw",
+        "ip": "219.87.44.170",
+        "hostname": "219-87-44-170.static.tfn.net.tw",
+        "city": "Taipei",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "25.0531,121.5264",
+        "org": "AS9924 Taiwan Fixed Network, Telco and Network Service Provider.",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800",
+      "type": "stylesheet",
+      "ipinfo": {
+        "domain": "fonts.googleapis.com",
+        "ip": "142.250.77.202",
+        "hostname": "del11s08-in-f10.1e100.net",
+        "city": "Banqiao",
+        "region": "Taipei",
+        "country": "TW",
+        "loc": "25.0143,121.4672",
+        "org": "AS15169 Google LLC",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/cloud"
+    },
+    {
+      "originalUrl": "https://connect.facebook.net/zh_TW/sdk.js",
+      "type": "script",
+      "ipinfo": {
+        "domain": "connect.facebook.net",
+        "ip": "31.13.87.5",
+        "hostname": "xx-fbcdn-shv-01-tpe1.fbcdn.net",
+        "city": "Taipei",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "25.0531,121.5264",
+        "org": "AS32934 Facebook, Inc.",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://www.youtube.com/embed/BOk6x8ldCfU/?rel=0",
+      "type": "document",
+      "ipinfo": {
+        "domain": "www.youtube.com",
+        "ip": "142.251.151.4",
+        "city": "Mountain View",
+        "region": "California",
+        "country": "US",
+        "loc": "38.0088,-122.1175",
+        "org": "AS15169 Google LLC",
+        "timezone": "America/Los_Angeles"
+      },
+      "category": "domestic/cloud",
+      "cloud_provider": {
+        "country": "tw",
+        "rtt": 6.298,
+        "detection_method": "rtt",
+        "laces": {
+          "source": "laces api (cached)",
+          "queried_ip": "142.251.151.4",
+          "prefix": "142.251.151.0/24",
+          "anycast": true,
+          "confidence": "confident",
+          "partial": false,
+          "asns": [
+            15169
+          ],
+          "date": "2026-07-17",
+          "has_tw": false,
+          "has_taipei": false,
+          "site_count": 61,
+          "location_count": 61
+        }
+      }
+    },
+    {
+      "originalUrl": "https://i.ytimg.com/vi/BOk6x8ldCfU/sddefault.jpg",
+      "type": "image",
+      "ipinfo": {
+        "domain": "i.ytimg.com",
+        "ip": "142.250.66.86",
+        "hostname": "hkg12s27-in-f22.1e100.net",
+        "city": "Banqiao",
+        "region": "Taipei",
+        "country": "TW",
+        "loc": "25.0143,121.4672",
+        "org": "AS15169 Google LLC",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/cloud"
+    },
+    {
+      "originalUrl": "https://www.google.com/js/th/8uIar4J4-RenYUa4HtG5DFVcni3D6dGneJv1JZIjHfM.js",
+      "type": "script",
+      "ipinfo": {
+        "domain": "www.google.com",
+        "ip": "142.251.155.119",
+        "city": "Mountain View",
+        "region": "California",
+        "country": "US",
+        "loc": "38.0088,-122.1175",
+        "org": "AS15169 Google LLC",
+        "timezone": "America/Los_Angeles"
+      },
+      "category": "domestic/cloud",
+      "cloud_provider": {
+        "country": "tw",
+        "rtt": 5.538,
+        "detection_method": "rtt",
+        "laces": {
+          "source": "laces api (cached)",
+          "queried_ip": "142.251.155.119",
+          "prefix": "142.251.155.0/24",
+          "anycast": true,
+          "confidence": "confident",
+          "partial": false,
+          "asns": [
+            15169
+          ],
+          "date": "2026-07-17",
+          "has_tw": false,
+          "has_taipei": false,
+          "site_count": 62,
+          "location_count": 62
+        }
+      }
+    },
+    {
+      "originalUrl": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+      "type": "xhr",
+      "ipinfo": {
+        "domain": "jnn-pa.googleapis.com",
+        "ip": "172.217.114.4",
+        "city": "Mountain View",
+        "region": "California",
+        "country": "US",
+        "loc": "38.0088,-122.1175",
+        "org": "AS15169 Google LLC",
+        "timezone": "America/Los_Angeles"
+      },
+      "category": "domestic/cloud",
+      "cloud_provider": {
+        "country": "tw",
+        "rtt": 6.914,
+        "detection_method": "rtt",
+        "laces": {
+          "source": "laces api (cached)",
+          "queried_ip": "172.217.114.4",
+          "prefix": "172.217.114.0/24",
+          "anycast": true,
+          "confidence": "confident",
+          "partial": false,
+          "asns": [
+            15169
+          ],
+          "date": "2026-07-17",
+          "has_tw": false,
+          "has_taipei": false,
+          "site_count": 61,
+          "location_count": 61
+        }
+      }
+    },
+    {
+      "originalUrl": "https://www.facebook.com/v3.2/plugins/page.php?adapt_container_width=true&amp;app_id=328603750207&amp;channel=https%3A%2F%2Fstaticxx.facebook.com%2Fx%2Fconnect%2Fxd_arbiter%2F%3Fversion%3D46%23cb%3Df3dfaea9d96146239%26domain%3Dwww.jcic.org.tw%26is_canvas%3Dfalse%26origin%3Dhttps%253A%252F%252Fwww.jcic.org.tw%252Ff47120e2e743da2f8%26relation%3Dparent.parent&amp;container_width=500&amp;height=400&amp;hide_cover=false&amp;href=https%3A%2F%2Fwww.facebook.com%2Fjcic.org.tw%2F&amp;locale=zh_TW&amp;sdk=joey&amp;show_facepile=false&amp;small_header=false&amp;tabs=timeline&amp;width=500",
+      "type": "document",
+      "ipinfo": {
+        "domain": "www.facebook.com",
+        "ip": "31.13.87.36",
+        "hostname": "edge-star-mini-shv-01-tpe1.facebook.com",
+        "city": "Taipei",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "25.0531,121.5264",
+        "org": "AS32934 Facebook, Inc.",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://static.xx.fbcdn.net/rsrc.php/v5/yk/l/1,cross/8xrc6E6blQ-.css",
+      "type": "stylesheet",
+      "ipinfo": {
+        "domain": "static.xx.fbcdn.net",
+        "ip": "31.13.87.5",
+        "hostname": "xx-fbcdn-shv-01-tpe1.fbcdn.net",
+        "city": "Taipei",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "25.0531,121.5264",
+        "org": "AS32934 Facebook, Inc.",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://scontent.ftpe7-1.fna.fbcdn.net/v/t39.30808-1/485355250_1081596760665588_1816786546971603926_n.jpg?stp=dst-jpg_s100x100_tt6&amp;_nc_cat=110&amp;ccb=1-7&amp;_nc_sid=f907e8&amp;_nc_ohc=IRKOwDNgLRMQ7kNvwH7MCKO&amp;_nc_oc=AdpMG27ET8AwkPi1KW_7NGNZknDg7aNMG9Sqgp9xVfVwmUTeCnXG3qW-TNH9a--EhsOzjB7UMYxUlVD4y1Cf8mTf&amp;_nc_zt=24&amp;_nc_ht=scontent.ftpe7-1.fna&amp;edm=ACzrp0UEAAAA&amp;_nc_gid=jxNcjrks3sqsuud7xfSOFQ&amp;oh=00_AQBtG1qNjrxW8r_Zjgy85-y4Qe6IG2ae39yE2_dzgE6fTQ&amp;oe=6A6475EF",
+      "type": "image",
+      "ipinfo": {
+        "domain": "scontent.ftpe7-1.fna.fbcdn.net",
+        "ip": "203.74.65.17",
+        "hostname": "203-74-65-17.hinet-ip.hinet.net",
+        "city": "Taipei",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "25.0531,121.5264",
+        "org": "AS3462 Data Communication Business Group",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://video.ftpe7-2.fna.fbcdn.net/o1/v/t2/f2/m366/AQO9KVvtjRVDJCUvOW53HMyAYp-VM1VE1tvVR3jILB0tlvuXmxuqjUDouAGT3trbP2F_p0ADuZkN48i67LAiIKW1SW1fbsmgVG0QG9SuZQAEcQ.mp4?_nc_cat=111&amp;_nc_oc=Adr5EGVh1zNljrFtE3ecAkig08GOQ-kWuKI-U5N8xCtlfVtCwPicFpNRl4E0vbQq3ZIFDgs-BJ3Ww0BYI0f5RAnS&amp;_nc_sid=9ca052&amp;_nc_ht=video.ftpe7-2.fna.fbcdn.net&amp;_nc_ohc=g2HWu9Zy_osQ7kNvwGuUA6U&amp;efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMTA4MHAiLCJ2aWRlb19pZCI6MTQ5NzA2MTUxNTQ1Mjg1OSwib2lsX3VybGdlbl9hcHBfaWQiOjAsImNsaWVudF9uYW1lIjoidW5rbm93biIsInhwdl9hc3NldF9pZCI6MTI1MDUyOTAyMzY1ODcxNywiYXNzZXRfYWdlX2RheXMiOjM1LCJ2aV91c2VjYXNlX2lkIjoxMDEyMiwiZHVyYXRpb25fcyI6MjMwLCJiaXRyYXRlIjoxMDQ3NjEyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&amp;ccb=17-1&amp;_nc_gid=aj0gjVIOY9GesHet_wQ-0g&amp;_nc_ss=7b289&amp;_nc_zt=28&amp;oh=00_AQDrvsBr_qfbG0c_hyjLa3dB5TBPe6C6laG18SaK1FhpDg&amp;oe=6A64598D&amp;bytestart=0&amp;byteend=817",
+      "type": "fetch",
+      "ipinfo": {
+        "domain": "video.ftpe7-2.fna.fbcdn.net",
+        "ip": "203.74.65.82",
+        "hostname": "203-74-65-82.hinet-ip.hinet.net",
+        "city": "Taichung",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "24.1469,120.6839",
+        "org": "AS3462 Data Communication Business Group",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://video.ftpe7-1.fna.fbcdn.net/o1/v/t2/f2/m412/AQOZrIh7V-HDNYk1l-uj2wA0YrDJw9kBu8AQ_8LHoVwr3_Va15Ol0YZ_mLEwwpN3tMwqHgWkpQp_YhaPRvjyJLGdE10zy0X5Xep8Ig8.mp4?_nc_cat=110&amp;_nc_oc=Adqr6HPnCwAzapOx-AOuQHKlYTcn0UScYSRh2k98e8EZ4q_yGVw7U5unGJUAfe9aP_Nm-sodzVvKM8W-J01QYC3o&amp;_nc_sid=9ca052&amp;_nc_ht=video.ftpe7-1.fna.fbcdn.net&amp;_nc_ohc=Fd02HerrjiYQ7kNvwEF8dPe&amp;efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjoxNDk3MDYxNTE1NDUyODU5LCJvaWxfdXJsZ2VuX2FwcF9pZCI6MCwiY2xpZW50X25hbWUiOiJ1bmtub3duIiwieHB2X2Fzc2V0X2lkIjoxMjUwNTI5MDIzNjU4NzE3LCJhc3NldF9hZ2VfZGF5cyI6MzUsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoyMzAsImJpdHJhdGUiOjYzOTMwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&amp;ccb=17-1&amp;_nc_gid=aj0gjVIOY9GesHet_wQ-0g&amp;_nc_ss=7b289&amp;_nc_zt=28&amp;oh=00_AQAmMc-M7d-AcLhYJ93-ug95r8gc37g5hST2mMhlZDcr_Q&amp;oe=6A647227&amp;bytestart=0&amp;byteend=823",
+      "type": "fetch",
+      "ipinfo": {
+        "domain": "video.ftpe7-1.fna.fbcdn.net",
+        "ip": "203.74.65.18",
+        "hostname": "203-74-65-18.hinet-ip.hinet.net",
+        "city": "Taipei",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "25.0531,121.5264",
+        "org": "AS3462 Data Communication Business Group",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://video.ftpe7-4.fna.fbcdn.net/o1/v/t2/f2/m412/AQPel-t0KIjR1puFOBlE7WV58ZE1sb0MklMyrrZUaP1dNFhB7xII80X5edl6UgjzYcPC0FlTEsN-FROLUhrjJ-d0uM1z4bsD9DEnT0E.mp4?_nc_cat=105&amp;_nc_oc=Adomve2WMuSq_pRm7FlKV0GiB2pAFhZaoRL6UnN4Fq07Upen6320fMf5b831HgMVonD-Qe7hPoA8jf-sWVuMl0km&amp;_nc_sid=9ca052&amp;_nc_ht=video.ftpe7-4.fna.fbcdn.net&amp;_nc_ohc=gKjYE-Zv68sQ7kNvwFEBzpn&amp;efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjoxNzUyNjg3NDU1NzMwMjEzLCJvaWxfdXJsZ2VuX2FwcF9pZCI6MCwiY2xpZW50X25hbWUiOiJ1bmtub3duIiwieHB2X2Fzc2V0X2lkIjoxNTA4NjMyMDgwNDc5NzA5LCJhc3NldF9hZ2VfZGF5cyI6MCwidmlfdXNlY2FzZV9pZCI6MTAxMjIsImR1cmF0aW9uX3MiOjMwLCJiaXRyYXRlIjo2NjExNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&amp;ccb=17-1&amp;_nc_gid=aj0gjVIOY9GesHet_wQ-0g&amp;_nc_ss=7b289&amp;_nc_zt=28&amp;oh=00_AQDz_7o2fZnbZEYpVBU4mxE2ZiEaYz414bpRmAOmoXlIbg&amp;oe=6A647416&amp;bytestart=0&amp;byteend=823",
+      "type": "fetch",
+      "ipinfo": {
+        "domain": "video.ftpe7-4.fna.fbcdn.net",
+        "ip": "203.74.65.210",
+        "hostname": "203-74-65-210.hinet-ip.hinet.net",
+        "city": "Taichung",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "24.1469,120.6839",
+        "org": "AS3462 Data Communication Business Group",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://scontent.ftpe7-3.fna.fbcdn.net/v/t15.5256-10/740128411_1228170579385141_3590747110967477103_n.jpg?stp=dst-jpg_p565x565_tt6&amp;_nc_cat=102&amp;ccb=1-7&amp;_nc_sid=3a9e82&amp;_nc_ohc=yg2fvN46omwQ7kNvwEjvjaw&amp;_nc_oc=AdrPA6c30dJx0QvmZl-7QAte66mOMqgOxDr6TfVYQUtcMgc9ws0qkVrp9zUyXl3oFVRMBDC-lISziZy-lDiGO3Dw&amp;_nc_zt=23&amp;_nc_ht=scontent.ftpe7-3.fna&amp;_nc_gid=aj0gjVIOY9GesHet_wQ-0g&amp;_nc_ss=7b289&amp;oh=00_AQDEKRVeRwYMHnxV_AHAKVY0YWRat2f_ZMQOBI2fjqF2tg&amp;oe=6A647832",
+      "type": "image",
+      "ipinfo": {
+        "domain": "scontent.ftpe7-3.fna.fbcdn.net",
+        "ip": "203.74.65.145",
+        "hostname": "203-74-65-145.hinet-ip.hinet.net",
+        "city": "Taipei",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "25.0531,121.5264",
+        "org": "AS3462 Data Communication Business Group",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://scontent.ftpe7-2.fna.fbcdn.net/v/t39.30808-6/725015876_1474158988076028_7315393440023153959_n.jpg?stp=dst-jpg_s1080x2048_tt6&amp;_nc_cat=104&amp;ccb=1-7&amp;_nc_sid=e21142&amp;_nc_ohc=P1zkj0utlr4Q7kNvwHRX7Td&amp;_nc_oc=Adpm3t3m---8SMDYMTgiZmoSFDIp8KsoaZ5F4bq1OKfKf1aoCDMTDosEY_9Tcn70E4xmZWOqOaubdJkFOoxVBk_k&amp;_nc_zt=23&amp;_nc_ht=scontent.ftpe7-2.fna&amp;_nc_gid=aj0gjVIOY9GesHet_wQ-0g&amp;_nc_ss=7b289&amp;oh=00_AQBCh_AfG8437QArmKpEH3Yay_mhm7_yBOTtXQaDM0oX4A&amp;oe=6A645DEC",
+      "type": "image",
+      "ipinfo": {
+        "domain": "scontent.ftpe7-2.fna.fbcdn.net",
+        "ip": "203.74.65.81",
+        "hostname": "203-74-65-81.hinet-ip.hinet.net",
+        "city": "Taichung",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "24.1469,120.6839",
+        "org": "AS3462 Data Communication Business Group",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    },
+    {
+      "originalUrl": "https://scontent.ftpe7-4.fna.fbcdn.net/v/t39.30808-6/724215842_1474158984742695_6542603044666228595_n.jpg?stp=dst-jpg_p320x320_tt6&amp;_nc_cat=105&amp;ccb=1-7&amp;_nc_sid=e21142&amp;_nc_ohc=gUYTKLnB_H0Q7kNvwFp3Lys&amp;_nc_oc=AdoSkrSvVez0yDZFmsFRId9iE3tbI7RxJBRUFNq8OeLWRVkm_I9EqTwBlTsaJPRsdUn-pOW-IYGYfxWZyyrmant1&amp;_nc_zt=23&amp;_nc_ht=scontent.ftpe7-4.fna&amp;_nc_gid=aj0gjVIOY9GesHet_wQ-0g&amp;_nc_ss=7b289&amp;oh=00_AQCyGduEE8xT8VnfjaOSTLFaIUYIzgruSTpNU_FLOyMjVA&amp;oe=6A6448B4",
+      "type": "image",
+      "ipinfo": {
+        "domain": "scontent.ftpe7-4.fna.fbcdn.net",
+        "ip": "203.74.65.209",
+        "hostname": "203-74-65-209.hinet-ip.hinet.net",
+        "city": "Taichung",
+        "region": "Taiwan",
+        "country": "TW",
+        "loc": "24.1469,120.6839",
+        "org": "AS3462 Data Communication Business Group",
+        "timezone": "Asia/Taipei"
+      },
+      "category": "domestic/direct"
+    }
+  ]
+}</code></pre></div></div><p style="margin-bottom: 0px;">Last tested: 7/21/2026, 4:52:45 AM<span> (HTTP 200)</span></p></div></div>
     <div class="static-wrapper" data-static="end"></div>
 
-    <div id="site-dynamic" v-show="showSiteDynamic">
-    <h1 v-if="!displayUrl" class="home-title">{{ t('home.title') }}</h1>
-    <h1 v-else>{{ t('home.titlePrefix') }}<a :href="'https://' + displayUrl" target="_blank" rel="noopener noreferrer nofollow">{{displayUrl}}</a>{{ t('home.titleSuffix') }}</h1>
 
-    <div id="results">
-        <div v-if="vueResult" class="result-card">
-            <div class="summary" :class="summaryClass">
-                <h2>{{summaryText}}</h2>
-            </div>
-
-            <div class="score-container">
-                <div class="score-stats">
-                    <p class="score score-O" :class="domesticZeroClass">{{ t('result.scores.domestic') }}<br><strong style="font-size: 1.3em;">{{domesticCount}}</strong></p>
-                    <p class="score score-Q" :class="cloudZeroClass">{{ t('result.scores.cloud') }}<br><strong style="font-size: 1.3em;">{{cloudCount}}</strong></p>
-                    <p class="score score-X" :class="foreignZeroClass">{{ t('result.scores.foreign') }}<br><strong style="font-size: 1.3em;">{{foreignCount}}</strong></p>
-                </div>
-
-                <div class="test-env-section" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/FAQPage' : undefined">
-                    <div itemprop="mainEntity" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Question' : undefined">
-                        <p itemprop="name"><strong>{{ t('result.faq.openQuestion', { displayUrl }) }}</strong></p>
-                        <div itemprop="acceptedAnswer" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Answer' : undefined">
-                            <p itemprop="text" v-if="summaryKey === 'wontWork'">{{ t('result.faq.wontWork.opening', { displayUrl }) }}</p>
-                            <p itemprop="text" v-else-if="summaryKey === 'uncertain'">{{ t('result.faq.uncertain.opening', { displayUrl }) }}</p>
-                            <p itemprop="text" v-else>{{ t('result.faq.mightWork.opening', { displayUrl }) }}</p>
-                        </div>
-                    </div>
-
-                    <template v-if="summaryKey === 'wontWork'">
-                        <div itemprop="mainEntity" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Question' : undefined">
-                            <p itemprop="name"><strong>{{ t('result.faq.wontWork.whyQuestion', { displayUrl }) }}</strong></p>
-                            <div itemprop="acceptedAnswer" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Answer' : undefined">
-                                <p itemprop="text">{{ t('result.faq.wontWork.whyAnswer') }}</p>
-                            </div>
-                        </div>
-                    </template>
-                    <template v-else-if="summaryKey === 'uncertain'">
-                        <div itemprop="mainEntity" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Question' : undefined">
-                            <p itemprop="name"><strong>{{ t('result.faq.uncertain.whyQuestion', { displayUrl }) }}</strong></p>
-                            <div itemprop="acceptedAnswer" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Answer' : undefined">
-                                <p itemprop="text">{{ t('result.faq.uncertain.whyAnswer') }}</p>
-                            </div>
-                        </div>
-                    </template>
-                    <template v-else>
-                        <div itemprop="mainEntity" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Question' : undefined">
-                            <p itemprop="name"><strong>{{ t('result.faq.mightWork.whyQuestion', { displayUrl }) }}</strong></p>
-                            <div itemprop="acceptedAnswer" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Answer' : undefined">
-                                <p itemprop="text">{{ t('result.faq.mightWork.whyAnswer', { displayUrl }) }}</p>
-                            </div>
-                        </div>
-                    </template>
-
-                    <template v-if="summaryKey === 'wontWork'">
-                        <div itemprop="mainEntity" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Question' : undefined">
-                            <p itemprop="name"><strong>{{ t('result.faq.wontWork.congestionQuestion', { displayUrl }) }}</strong></p>
-                            <div itemprop="acceptedAnswer" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Answer' : undefined">
-                                <p itemprop="text">{{ t('result.faq.wontWork.congestionAnswer') }}</p>
-                            </div>
-                        </div>
-                    </template>
-                    <template v-else-if="summaryKey === 'uncertain'">
-                        <div itemprop="mainEntity" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Question' : undefined">
-                            <p itemprop="name"><strong>{{ t('result.faq.uncertain.congestionQuestion', { displayUrl }) }}</strong></p>
-                            <div itemprop="acceptedAnswer" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Answer' : undefined">
-                                <p itemprop="text">{{ t('result.faq.uncertain.congestionAnswer', { displayUrl }) }}</p>
-                            </div>
-                        </div>
-                    </template>
-                    <template v-else>
-                        <div itemprop="mainEntity" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Question' : undefined">
-                            <p itemprop="name"><strong>{{ t('result.faq.mightWork.congestionQuestion', { displayUrl }) }}</strong></p>
-                            <div itemprop="acceptedAnswer" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Answer' : undefined">
-                                <p itemprop="text">{{ t('result.faq.mightWork.congestionAnswer') }}</p>
-                            </div>
-                        </div>
-                    </template>
-
-                    <div itemprop="mainEntity" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Question' : undefined">
-                        <p itemprop="name"><strong>{{ t('result.faq.resilienceQuestion', { displayUrl }) }}</strong></p>
-                        <div itemprop="acceptedAnswer" :itemscope="!!vueResult" :itemtype="vueResult ? 'https://schema.org/Answer' : undefined">
-                            <p itemprop="text" v-html="t('result.faq.resilienceBodyHtml', { displayUrl, uniqueDomains, requestCount })"></p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="details-container">
-                <div class="test-env-toggle collapsed" onclick="toggleTestEnv(this)">
-                    <span>{{ t('result.details.connectionsToggle') }}</span>
-                </div>
-                <div class="test-env-content">
-                    <div class="test-env-section" v-if="siteLocation">
-                        <h4>{{ t('result.details.siteLocation') }}</h4>
-                        <ul class="connection-list">
-                            <li class="connection-item">
-                                <span v-if="siteLocation.category" :class="['category-badge', siteLocation.categoryClass]">{{siteLocation.categoryText}}</span>
-                                <span v-if="siteLocation.org" class="connection-org">{{siteLocation.org}}</span>
-                                <span v-if="siteLocation.ip" class="connection-domain">{{siteLocation.ip}}</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="test-env-section" v-if="connectionDetails && connectionDetails.length > 0">
-                        <h4>{{ t('result.details.connections') }}</h4>
-                        <ul class="connection-list">
-                            <li v-for="(connection, index) in connectionDetails" :key="index" class="connection-item">
-                                <span v-if="connection.category" :class="['category-badge', connection.categoryClass]">{{connection.categoryText}}</span>
-                                <span v-if="connection.org" class="connection-org">{{connection.org}}</span>
-                                <span class="connection-domain">{{connection.domain}}</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="details-container">
-                <div class="test-env-toggle collapsed" onclick="toggleTestEnv(this)">
-                    <span>{{ t('result.details.testEnvToggle') }}</span>
-                </div>
-                <div class="test-env-content">
-                    <div class="test-env-section">
-                        <h4>{{ t('result.details.testParams') }}</h4>
-                        <ul>
-                            <li>{{ t('result.details.customDns', { value: testParameters && testParameters.customDNS }) }}</li>
-                            <li v-if="testParameters && testParameters.adblockUrls && testParameters.adblockUrls.length">
-                                {{ t('result.details.adblockLists') }}
-                                <ul>
-                                    <li v-for="url in testParameters.adblockUrls" :key="url">
-                                        <a :href="url" target="_blank">{{url}}</a>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="test-env-section" v-if="testingEnvironment">
-                        <h4>{{ t('result.details.testEnv') }}</h4>
-                        <ul>
-                            <li>{{ t('result.details.ip', { value: testingEnvironment.ip }) }}</li>
-                            <li v-if="testingEnvironment.city">{{ t('result.details.city', { value: testingEnvironment.city }) }}</li>
-                            <li v-if="testingEnvironment.region">{{ t('result.details.region', { value: testingEnvironment.region }) }}</li>
-                            <li>{{ t('result.details.country', { value: testingEnvironment.country }) }}</li>
-                            <li v-if="testingEnvironment.org">{{ t('result.details.org', { value: testingEnvironment.org }) }}</li>
-                            <li v-if="testingEnvironment.dnsServer">{{ t('result.details.dnsServer', { value: testingEnvironment.dnsServer }) }}</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="details-container">
-                <div class="test-env-toggle collapsed" onclick="toggleTestEnv(this)">
-                    <span>{{ t('result.details.rawDataToggle') }}</span>
-                </div>
-                <div class="test-env-content">
-                    <p style="margin-top: 0;"><a :href="rawDataUrl" target="_blank">{{ t('result.details.viewOnGithub') }}</a></p>
-                    <pre><code>{{detailsJson}}</code></pre>
-                </div>
-            </div>
-
-            <p style="margin-bottom: 0;">{{ t('result.details.lastTested', { time: testTime }) }}<span v-if="httpStatus"> (HTTP {{httpStatus}})</span></p>
-        </div>
-    </div>
-    </div>
 
     <div id="search-container" v-show="showSearch">
         <div class="search-box">
-            <input type="text" id="search-input" :placeholder="t('search.placeholder')" autocomplete="off"
+            <input type="text" id="search-input" placeholder="Enter a URL to view the test result..." autocomplete="off"
                 v-model="searchQuery"  @keydown="onSearchKeydown" @focus="onSearchFocus"
             >
 
@@ -218,12 +434,12 @@
             </div>
             <div class="search-no-results" id="search-no-results" v-if="!displayedUrls.length && searchQuery">
                         <p>{{ t('search.noResults', { query: searchQuery }) }}</p>
-                        <p v-html="t('search.noResultsHelpHtml')"></p>
+                        <p>You can browse the <a href="https://github.com/irvin/web-resilience-test-result" target="_blank">dataset of tested sites</a> and run a manual test with <a href="https://github.com/irvin/web-resilience-test/tree/a6ccd6f1b05fca34034250055d566d1c1c0f4c65#d-automated-testing-tool" target="_blank">this tool</a>.</p>
             </div>
             <div class="search-meta" id="search-meta">
                 <template v-if="hasItems">
                         {{ t('search.statsWithItems', { totalAll, shown }) }}
-                        <span class="search-load-more" v-if="hasMore" @click="loadMore">{{ t('search.loadMore') }}</span>
+                        <span class="search-load-more" v-if="hasMore" @click="loadMore">[Load more sites]</span>
                 </template>
                 <template v-else>
                         {{ t('search.statsEmpty', { totalAll }) }}
@@ -232,48 +448,26 @@
         </div>
     </div>
 
-    <div v-pre id="overview-prerender">
-    <div class="static-wrapper" data-overview-static="begin"></div>
-    <div class="static-wrapper" data-overview-static="end"></div>
-    </div>
 
-    <div id="overview-dynamic" v-if="showOverviewDynamic">
-    <section class="overview-card" itemscope itemtype="https://schema.org/FAQPage">
-        <hr>
-        <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-            <meta itemprop="name" :content="t('home.overviewQuestion')">
-            <div v-if="overallStats" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-                <p itemprop="text">{{ t('home.overviewStats', { totalCount: overallStats.totalCount, wontWorkPercent: overallStats.wontWorkPercent, internationalCloudPercent: overallStats.internationalCloudPercent, mightWorkPercent: overallStats.mightWorkPercent }) }}</p>
-                <p>{{ t('home.overviewChartCaption') }} <a href="https://resilience.ocf.tw/web/report/" target="_blank" rel="noopener noreferrer">{{ t('home.reportLink') }}</a>{{ t('home.overviewTrailing') }}</p>
-            </div>
-            <div v-else>
-                <p>{{ t('home.overviewFallback') }} <a href="https://resilience.ocf.tw/web/report/" target="_blank" rel="noopener noreferrer">{{ t('home.reportLink') }}</a>{{ t('home.overviewTrailing') }}</p>
-            </div>
-        </div>
-        <figure class="overview-chart">
-            <img :src="overallChartUrl" :alt="t('home.chartAlt')">
-        </figure>
-    </section>
-    </div>
 
     <footer>
         <p id="check-other-site-container" v-show="showCheckOther">
-            <a :href="homeHref">
-                <button class="check-other-site-btn" @click.prevent="openSearch">{{ t('footer.checkOther') }}</button>
+            <a href="/web/en/">
+                <button class="check-other-site-btn" @click.prevent="openSearch">Check another site</button>
             </a>
         </p>
         <hr>
         <p>
-            <a href="https://g0v.hackmd.io/@paulpengtw/DigiResiTh0n-home" target="_blank"><img src="../../g0v_logo.svg" :title="t('footer.g0vTitle')" style="height: 65px;"></a>
-            <a href="https://ocf.tw/" target="_blank"><img src="../../Logo_Compact-OCF_Purple.svg" :title="t('footer.ocfTitle')" style="height: 35px;"></a>
+            <a href="https://g0v.hackmd.io/@paulpengtw/DigiResiTh0n-home" target="_blank"><img src="../../g0v_logo.svg" title="g0v Digital Resilience Hackathon" style="height: 65px;"></a>
+            <a href="https://ocf.tw/" target="_blank"><img src="../../Logo_Compact-OCF_Purple.svg" title="Open Culture Foundation" style="height: 35px;"></a>
         </p>
         <p>Curated by <a href="https://t.me/s/irvinfly" target="_blank">Irvin Chen</a>. Released under the <a href="https://github.com/irvin/web-resilience-test/?tab=License-1-ov-file#License-1-ov-file" target="_blank">CC BY-NC-ND 4.0 International License</a>.</p>
         <p style="margin-bottom: 2em;">
-            <a :href="t('footer.reportUrl')" target="_blank">{{ t('footer.report') }}</a>｜<a href="https://github.com/irvin/web-resilience-test" target="_blank">{{ t('footer.source') }}</a>
+            <a href="https://resilience.ocf.tw/web/report/en.html" target="_blank">Research report</a>｜<a href="/web/report/paper/web-resilience-public-paper.pdf" target="_blank" rel="noopener noreferrer">Paper</a>｜<a href="https://github.com/irvin/web-resilience-test" target="_blank">Source code</a>
         </p>
         <hr>
-        <p><a href="https://apnic.foundation/" target="_blank"><img src="../../APNIC-Foundation-and-ISIF-Logo-CMYK-stacked-01-a.svg" :title="t('footer.apnicTitle')" style="height: 90px;"></a></p>
-        <p v-html="t('footer.apnicSupportHtml')"></p>
+        <p><a href="https://apnic.foundation/" target="_blank"><img src="../../APNIC-Foundation-and-ISIF-Logo-CMYK-stacked-01-a.svg" title="APNIC Foundation ISIF Asia" style="height: 90px;"></a></p>
+        <p>This work was supported by a grant from the <a href="https://apnic.foundation/" target="_blank">APNIC Foundation</a>, via <a href="https://apnic.foundation/home/isifasia/" target="_blank">ISIF Asia</a>.</p>
     </footer>
     </div>
 
