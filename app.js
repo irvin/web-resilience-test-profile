@@ -157,7 +157,7 @@ function formatOverallPercent(rawPercent) {
     if (rawPercent === null || rawPercent === undefined) return '';
     const match = String(rawPercent).trim().match(/^(-?\d+(?:\.\d+)?)%?$/);
     if (!match) return String(rawPercent);
-    return `${match[1]}%`;
+    return `${Math.round(Number(match[1]))}%`;
 }
 
 async function loadOverallResult() {
