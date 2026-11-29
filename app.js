@@ -204,12 +204,23 @@ async function loadOverallResult() {
 
 async function fetchTestResult(filename) {
     try {
-        const response = await fetch(GITHUB_RAW_URL + filename);
-        return await response.json();
+        const revision = getResultsRevision();
+        const base = document.querySelector('meta[name="web-resilience-results-base"]')?.content
+            || (revision ? GITHUB_RAW_URL.replace('/refs/heads/main/', `/${revision}/`) : GITHUB_RAW_URL);
+        const response = await fetch(base + encodeURIComponent(filename));
+        if (!response.ok) return null;
+        const result = await response.json();
+        const status = Number(result?.httpStatus);
+        return Number.isInteger(status) && status >= 400 && status < 600 ? null : result;
     } catch (error) {
         console.error('Error fetching result:', error);
         return null;
     }
+}
+
+function getResultsRevision() {
+    const revision = document.querySelector('meta[name="web-resilience-results-revision"]')?.content;
+    return /^[a-f0-9]{40}$/.test(revision || '') ? revision : null;
 }
 
 function formatDate(isoString, locale = DEFAULT_DISPLAY_LOCALE) {
@@ -854,7 +865,9 @@ const vueRootApp = createApp({
 
         const rawDataUrl = computed(() => {
             if (!vueResult.value) return '#';
-            return GITHUB_WEB_URL + urlToFilename(vueResult.value.url);
+            const revision = getResultsRevision();
+            const base = revision ? GITHUB_WEB_URL.replace('/main/', `/${revision}/`) : GITHUB_WEB_URL;
+            return base + encodeURIComponent(urlToFilename(vueResult.value.url));
         });
 
         const detailsJson = computed(() => {
