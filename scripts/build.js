@@ -222,7 +222,9 @@ function injectHeadExtras(html, { statisticFileName, resultsRevision, statisticP
   );
   out = out.replace(/<meta name="web-resilience-results-(?:base|revision)"[^>]*>/g, '');
   const extra = [];
-  extra.push(`    <meta name="web-resilience-results-revision" content="${resultsRevision}">`);
+  if (!staticPageMarker) {
+    extra.push(`    <meta name="web-resilience-results-revision" content="${resultsRevision}">`);
+  }
   if (statisticPreload) {
     extra.push(`    <link rel="preload" href="${url}" as="fetch">`);
   }
