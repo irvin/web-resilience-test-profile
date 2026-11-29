@@ -200,11 +200,7 @@ function copyDirRecursive(src, dest) {
 function getStatisticArtifact() {
   const statisticContent = fs.readFileSync(STATISTIC_TSV_PATH, 'utf-8');
   const statisticVersion = crypto.createHash('sha1').update(statisticContent).digest('hex');
-  const resultsRevision = execFileSync('git', ['rev-parse', 'HEAD'], {
-    cwd: SUBMODULE_DIR, encoding: 'utf8',
-  }).trim();
-  if (!/^[a-f0-9]{40}$/.test(resultsRevision)) throw new Error('Invalid result submodule revision');
-  return { statisticFileName: `statistic.${statisticVersion}.tsv`, resultsRevision };
+  return { statisticFileName: `statistic.${statisticVersion}.tsv` };
 }
 
 function statisticPublicUrl(statisticFileName) {
@@ -214,15 +210,14 @@ function statisticPublicUrl(statisticFileName) {
 /**
  * Replace the template meta with the versioned URL; optionally append preload and static marker before </head>.
  */
-function injectHeadExtras(html, { statisticFileName, resultsRevision, statisticPreload = false, staticPageMarker = false }) {
+function injectHeadExtras(html, { statisticFileName, statisticPreload = false, staticPageMarker = false }) {
   const url = statisticPublicUrl(statisticFileName);
   let out = html.replace(
     /<meta name="web-resilience-statistic-url" content="[^"]*">/,
     `<meta name="web-resilience-statistic-url" content="${url}">`
   );
-  out = out.replace(/<meta name="web-resilience-results-(?:base|revision)"[^>]*>/g, '');
+  out = out.replace(/<meta name="web-resilience-results-base"[^>]*>/g, '');
   const extra = [];
-  extra.push(`    <meta name="web-resilience-results-revision" content="${resultsRevision}">`);
   if (statisticPreload) {
     extra.push(`    <link rel="preload" href="${url}" as="fetch">`);
   }
@@ -316,7 +311,7 @@ function loadStatisticData() {
 }
 
 // Minimal static HTTP server for local rendering
-function startServer({ resultsRevision }) {
+function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const url = new URL(req.url, `http://localhost:${SERVER_PORT}`);
@@ -348,7 +343,7 @@ function startServer({ resultsRevision }) {
         res.writeHead(200, { 'Content-Type': contentType });
         const content = fs.readFileSync(filePath);
         res.end(filePath === TEMPLATE_FILE
-          ? content.toString('utf8').replace('</head>', `<meta name="web-resilience-results-base" content="/test-result/"><meta name="web-resilience-results-revision" content="${resultsRevision}"></head>`)
+          ? content.toString('utf8').replace('</head>', '<meta name="web-resilience-results-base" content="/test-result/"></head>')
           : content);
       } else {
         res.writeHead(404);
@@ -703,7 +698,7 @@ async function build() {
     }
   }
 
-  const server = await startServer(artifact);
+  const server = await startServer();
 
   try {
     const urls = loadStatisticData();
