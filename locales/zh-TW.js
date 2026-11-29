@@ -79,8 +79,8 @@
                     country: '國家：{value}',
                     org: '組織：{value}',
                     dnsServer: 'DNS 伺服器：{value}',
-                    rawDataToggle: '原始資料',
-                    viewOnGithub: '在 GitHub 上查看',
+                    rawDataToggle: '分析資料',
+                    viewOnGithub: '在 GitHub 上查看原始量測資料',
                     lastTested: '最後測試時間：{time}'
                 }
             },
@@ -89,6 +89,7 @@
                 g0vTitle: 'g0v 數位韌性松',
                 ocfTitle: '開放文化基金會',
                 report: '研究報告',
+                paper: '論文',
                 reportUrl: 'https://resilience.ocf.tw/web/report/',
                 source: '原始碼',
                 apnicTitle: 'APNIC Foundation ISIF Asia',

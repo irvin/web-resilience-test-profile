@@ -10,15 +10,17 @@ const { bakeShellStrings } = require('./bake-shell-strings');
 const ROOT_DIR = path.join(__dirname, '..');
 
 // Submodule path
-const SUBMODULE_DIR = path.join(ROOT_DIR, 'test-result');
+const SNAPSHOT_DIR = process.env.PROFILE_SNAPSHOT_DIR;
+const SUBMODULE_DIR = SNAPSHOT_DIR ? path.resolve(SNAPSHOT_DIR) : path.join(ROOT_DIR, 'test-result');
 const STATISTIC_TSV_PATH = path.join(SUBMODULE_DIR, 'statistic.tsv');
 const OVERALL_RESULT_TSV_PATH = path.join(SUBMODULE_DIR, 'overall-result.tsv');
 const SUBMODULE_IMG_DIR = path.join(SUBMODULE_DIR, 'img');
-const OUTPUT_DIR = path.join(ROOT_DIR, 'web');
+const OUTPUT_DIR = path.resolve(process.env.PROFILE_OUTPUT_DIR || path.join(ROOT_DIR, 'web'));
 const TEMPLATE_FILE = path.join(ROOT_DIR, 'index.html');
 const BROWSER_INSTANCES = 8; // parallel browser instances
-const SERVER_PORT = 3000;
+const SERVER_PORT = Number(process.env.PROFILE_PORT || 3000);
 const BUILD_LOCALES = ['zh-TW', 'en'];
+const VUE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/vue/3.5.22/vue.global.prod.min.js';
 const PUBLIC_BASE = 'https://resilience.ocf.tw/web';
 const SITEMAP_BASE_URL = `${PUBLIC_BASE}/`; // sitemap base URL (/web)
 
@@ -217,6 +219,8 @@ function injectHeadExtras(html, { statisticFileName, statisticPreload = false, s
     `<meta name="web-resilience-statistic-url" content="${url}">`
   );
   const extra = [];
+  if (SNAPSHOT_DIR) out = out.replace(/<meta name="web-resilience-results-base"[^>]*>/g, '');
+  if (SNAPSHOT_DIR) extra.push('    <meta name="web-resilience-results-base" content="/web/results/">');
   if (statisticPreload) {
     extra.push(`    <link rel="preload" href="${url}" as="fetch">`);
   }
@@ -323,13 +327,16 @@ function startServer() {
           filePath = TEMPLATE_FILE;
         } else {
           const builtIndex = path.join(OUTPUT_DIR, 'index.html');
-          filePath = fs.existsSync(builtIndex) ? builtIndex : TEMPLATE_FILE;
+          filePath = SNAPSHOT_DIR ? TEMPLATE_FILE : (fs.existsSync(builtIndex) ? builtIndex : TEMPLATE_FILE);
         }
       } else if (url.pathname.endsWith('.json')) {
         const filename = path.basename(url.pathname);
         filePath = path.join(SUBMODULE_DIR, filename);
       } else if (url.pathname === '/statistic.tsv') {
         filePath = STATISTIC_TSV_PATH;
+      } else if (SNAPSHOT_DIR && url.pathname.startsWith('/test-result/')) {
+        filePath = path.resolve(SUBMODULE_DIR, url.pathname.slice('/test-result/'.length));
+        if (!filePath.startsWith(SUBMODULE_DIR + path.sep)) filePath = '';
       } else {
         filePath = path.join(ROOT_DIR, url.pathname);
       }
@@ -347,14 +354,17 @@ function startServer() {
         }[ext] || 'text/plain';
 
         res.writeHead(200, { 'Content-Type': contentType });
-        res.end(fs.readFileSync(filePath));
+        const content = fs.readFileSync(filePath);
+        res.end(SNAPSHOT_DIR && filePath === TEMPLATE_FILE
+          ? content.toString('utf8').replace('</head>', '<meta name="web-resilience-results-base" content="/test-result/"></head>')
+          : content);
       } else {
         res.writeHead(404);
         res.end('Not Found');
       }
     });
 
-    server.listen(SERVER_PORT, () => {
+    server.listen(SERVER_PORT, '127.0.0.1', () => {
       console.log(`✓ HTTP server listening on http://localhost:${SERVER_PORT}\n`);
       resolve(server);
     });
@@ -368,6 +378,9 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
   });
 
   try {
+    if (SNAPSHOT_DIR && process.env.PROFILE_LOCAL_VUE) {
+      await page.route(VUE_URL, route => route.fulfill({ path: process.env.PROFILE_LOCAL_VUE, contentType: 'application/javascript' }));
+    }
 
     const cleanUrl = url.replace(/\/+$/, '');
     const previewParams = new URLSearchParams({
@@ -379,7 +392,7 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
     console.log(`  [browser ${index}] [${locale}] [${total}] loading: ${cleanUrl}`);
 
     await page.goto(fileUrl, {
-      waitUntil: 'networkidle0',
+      waitUntil: SNAPSHOT_DIR ? 'domcontentloaded' : 'networkidle0',
       timeout: 30000
     });
 
@@ -394,6 +407,7 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
         const hasNoResultMessage = !!(noResultEl && noResultEl.textContent && noResultEl.textContent.trim().length > 0);
         return hasResult || hasNoResultMessage;
       },
+      undefined,
       { timeout: 10000 }
     ).catch(() => {
       console.log(`  [browser ${index}] warning: timed out waiting for render state: ${cleanUrl}`);
@@ -409,6 +423,9 @@ async function generateStaticHTML(browser, url, index, total, artifact, locale) 
     const testResult = await page.evaluate(() => {
       return window.__vueState__ && window.__vueState__.vueResult ? window.__vueState__.vueResult.value : null;
     });
+    if (SNAPSHOT_DIR && !testResult?.analysis_snapshot) {
+      throw new Error(`Missing corrected result for ${cleanUrl}`);
+    }
 
     const title = await page.title();
     console.log(`  [browser ${index}] document title: ${title}`);
@@ -493,9 +510,12 @@ async function prerenderHomepageOverviewAndMeta(browser, artifact, locale) {
   });
 
   try {
+    if (SNAPSHOT_DIR && process.env.PROFILE_LOCAL_VUE) {
+      await page.route(VUE_URL, route => route.fulfill({ path: process.env.PROFILE_LOCAL_VUE, contentType: 'application/javascript' }));
+    }
     console.log(`  [homepage] [${locale}] loading / (overview + meta)...`);
     await page.goto(`http://localhost:${SERVER_PORT}/?lang=${locale}`, {
-      waitUntil: 'networkidle0',
+      waitUntil: SNAPSHOT_DIR ? 'domcontentloaded' : 'networkidle0',
       timeout: 45000
     });
 
@@ -504,11 +524,13 @@ async function prerenderHomepageOverviewAndMeta(browser, artifact, locale) {
         () => {
           const root = document.getElementById('overview-dynamic');
           if (!root) return false;
-          return !root.textContent.includes('{{');
+          return Boolean(root.querySelector('[itemprop="acceptedAnswer"] [itemprop="text"]')?.textContent.trim()) && !root.textContent.includes('{{');
         },
+        undefined,
         { timeout: 25000 }
       )
       .catch(() => {
+        if (SNAPSHOT_DIR) throw new Error('Snapshot homepage statistics did not render');
         console.log('  [homepage] ⚠️  timeout waiting for #overview-dynamic; continuing');
       });
 
@@ -622,6 +644,10 @@ async function processUrlWorker(browser, urlQueue, workerId, totalUrls, artifact
 }
 
 async function build() {
+  if (SNAPSHOT_DIR && (!process.env.PROFILE_OUTPUT_DIR ||
+      (fs.existsSync(OUTPUT_DIR) && fs.readdirSync(OUTPUT_DIR).length))) {
+    throw new Error('Snapshot builds require an explicit, empty PROFILE_OUTPUT_DIR');
+  }
   console.log('Building static pages...');
   if (BUILD_SITE) {
     console.log(`🎯 Single-site mode: ${BUILD_SITE}\n`);
@@ -799,6 +825,7 @@ async function build() {
     console.log('\nBuild finished.');
     console.log(`Generated: ${totalSuccess} page(s) across ${BUILD_LOCALES.length} locale(s)`);
     console.log(`Failed / skipped: ${totalFail} URL(s)`);
+    if (SNAPSHOT_DIR && totalFail) throw new Error('Snapshot build has missing profile pages');
     console.log(`Output: ${OUTPUT_DIR}`);
 
     if (TEST_MODE) {
@@ -808,7 +835,15 @@ async function build() {
         const sitemapScript = path.join(__dirname, 'generate-sitemap.js');
         execFileSync(process.execPath, [sitemapScript, '--base', SITEMAP_BASE_URL, '--out', OUTPUT_DIR], { stdio: 'inherit' });
       } catch (e) {
+        if (SNAPSHOT_DIR) throw e;
         console.log(`⚠️  sitemap generation failed: ${e.message}`);
+      }
+    }
+    if (SNAPSHOT_DIR && BUILD_ALL) {
+      const resultsOutput = path.join(OUTPUT_DIR, 'results');
+      fs.mkdirSync(resultsOutput, { recursive: true });
+      for (const file of fs.readdirSync(SUBMODULE_DIR).filter(name => name.endsWith('.json'))) {
+        fs.copyFileSync(path.join(SUBMODULE_DIR, file), path.join(resultsOutput, file));
       }
     }
 

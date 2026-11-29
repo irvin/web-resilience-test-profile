@@ -157,7 +157,7 @@ function formatOverallPercent(rawPercent) {
     if (rawPercent === null || rawPercent === undefined) return '';
     const match = String(rawPercent).trim().match(/^(-?\d+(?:\.\d+)?)%?$/);
     if (!match) return String(rawPercent);
-    return `${Math.round(Number(match[1]))}%`;
+    return `${match[1]}%`;
 }
 
 async function loadOverallResult() {
@@ -204,7 +204,9 @@ async function loadOverallResult() {
 
 async function fetchTestResult(filename) {
     try {
-        const response = await fetch(GITHUB_RAW_URL + filename);
+        const base = document.querySelector('meta[name="web-resilience-results-base"]')?.content || GITHUB_RAW_URL;
+        const response = await fetch(base + encodeURIComponent(filename));
+        if (!response.ok) return null;
         return await response.json();
     } catch (error) {
         console.error('Error fetching result:', error);
@@ -854,7 +856,9 @@ const vueRootApp = createApp({
 
         const rawDataUrl = computed(() => {
             if (!vueResult.value) return '#';
-            return GITHUB_WEB_URL + urlToFilename(vueResult.value.url);
+            const source = vueResult.value.analysis_snapshot;
+            const base = source ? GITHUB_WEB_URL.replace('/main/', `/${source.raw_revision}/`) : GITHUB_WEB_URL;
+            return base + encodeURIComponent(source?.raw_file || urlToFilename(vueResult.value.url));
         });
 
         const detailsJson = computed(() => {

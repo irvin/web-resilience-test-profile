@@ -106,11 +106,12 @@ function bakeShellStrings(html, { locale, domain }, rootDir) {
   );
 
   const reportUrl = getMessage(messages, 'footer.reportUrl');
-  const reportText = escapeHtmlText(getMessage(messages, 'footer.report'));
-  const sourceText = escapeHtmlText(getMessage(messages, 'footer.source'));
   out = out.replace(
-    /<a :href="t\('footer\.reportUrl'\)" target="_blank">\{\{\s*t\('footer\.report'\)\s*\}\}<\/a>｜<a href="https:\/\/github\.com\/irvin\/web-resilience-test" target="_blank">\{\{\s*t\('footer\.source'\)\s*\}\}<\/a>/,
-    `<a href="${reportUrl}" target="_blank">${reportText}</a>｜<a href="https://github.com/irvin/web-resilience-test" target="_blank">${sourceText}</a>`
+    /:href="t\('footer\.reportUrl'\)"/,
+    `href="${reportUrl}"`
+  );
+  out = out.replace(/\{\{\s*t\('footer\.(report|paper|source)'\)\s*\}\}/g, (_, key) =>
+    escapeHtmlText(getMessage(messages, 'footer.' + key))
   );
 
   const apnicHtml = getMessage(messages, 'footer.apnicSupportHtml');

@@ -79,8 +79,8 @@
                     country: 'Country: {value}',
                     org: 'Organization: {value}',
                     dnsServer: 'DNS server: {value}',
-                    rawDataToggle: 'Raw data',
-                    viewOnGithub: 'View on GitHub',
+                    rawDataToggle: 'Analysis data',
+                    viewOnGithub: 'View original measurement data on GitHub',
                     lastTested: 'Last tested: {time}'
                 }
             },
@@ -89,6 +89,7 @@
                 g0vTitle: 'g0v Digital Resilience Hackathon',
                 ocfTitle: 'Open Culture Foundation',
                 report: 'Research report',
+                paper: 'Paper',
                 reportUrl: 'https://resilience.ocf.tw/web/report/en.html',
                 source: 'Source code',
                 apnicTitle: 'APNIC Foundation ISIF Asia',
