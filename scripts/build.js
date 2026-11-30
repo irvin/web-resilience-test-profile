@@ -667,6 +667,7 @@ async function build() {
   });
 
   copyDirRecursive(path.join(ROOT_DIR, 'locales'), path.join(OUTPUT_DIR, 'locales'));
+  copyDirRecursive(path.join(ROOT_DIR, 'paper'), path.join(OUTPUT_DIR, 'paper'));
 
   copyVersionedStatistic(OUTPUT_DIR, artifact);
 
