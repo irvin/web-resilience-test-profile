@@ -2,3 +2,7 @@
 	path = report
 	url = https://github.com/irvin/web-resilience-test.git
 	branch = report
+[submodule "paper"]
+	path = paper
+	url = https://github.com/irvin/web-resilience-test.git
+	branch = paper
