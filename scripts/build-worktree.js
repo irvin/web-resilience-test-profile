@@ -79,7 +79,8 @@ try {
   const keepEntries = new Set([
     '.git',
     '.gitmodules',
-    'report'
+    'report',
+    'paper'
   ]);
   const files = fs.readdirSync(WORKTREE_DIR);
   files.forEach(file => {
@@ -96,6 +97,7 @@ try {
   console.log('📋 Copying build output from web/...');
   const distFiles = fs.readdirSync(DIST_DIR);
   distFiles.forEach(file => {
+    if (keepEntries.has(file)) return;
     const src = path.join(DIST_DIR, file);
     const dest = path.join(WORKTREE_DIR, file);
     try {
